@@ -12,7 +12,7 @@ export const profile = {
   // Número de WhatsApp en formato internacional, SOLO dígitos.
   // Ejemplo Argentina: "5491122334455". Si queda vacío, el botón
   // de WhatsApp lleva a LinkedIn.
-  whatsapp: "",
+  whatsapp: "5491134224103",
   whatsappMessage:
     "Hola Marco! Vi tu portafolio y me gustaría hablar con vos.",
 
