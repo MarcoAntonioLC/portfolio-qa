@@ -32,7 +32,7 @@ automática, así que no se rompe nada.
 | `project-whatsapp.webp`        | Proyecto 01                           |
 | `project-sheets.webp`          | Proyecto 02                           |
 | `project-links.webp`           | Proyecto 03                           |
-| `og-image.png` (1200×630)      | Vista previa al compartir el link     |
+| `og-image.jpg` (1200×630)      | Vista previa al compartir el link     |
 
 ## Correr en tu computadora
 

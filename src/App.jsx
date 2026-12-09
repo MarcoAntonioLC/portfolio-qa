@@ -883,7 +883,7 @@ function App() {
         </main>
 
         <div
-          className="contact-dock-area"
+          className={`contact-dock-area${active === "inicio" ? " is-hidden" : ""}`}
           onMouseEnter={() => setDockHover(true)}
           onMouseLeave={() => setDockHover(false)}
         >
