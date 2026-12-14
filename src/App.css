@@ -2166,3 +2166,8 @@ footer strong {
   opacity: 0;
   visibility: hidden;
 }
+
+/* El modal recibe el foco al abrirse; no hace falta marcar su borde */
+.modal-layer [role="dialog"]:focus {
+  outline: none;
+}
