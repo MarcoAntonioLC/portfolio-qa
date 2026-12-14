@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -321,8 +321,43 @@ function ContactCard({ close }) {
   );
 }
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 function Modal({ open, onClose, className, label, children }) {
+  const dialogRef = useRef(null);
   useEscape(onClose, open);
+
+  // Accesibilidad: al abrir, el foco entra al modal y queda atrapado
+  // adentro con Tab; al cerrar, vuelve al botón que lo abrió.
+  useEffect(() => {
+    if (!open) return undefined;
+    const opener = document.activeElement;
+    const frame = requestAnimationFrame(() => dialogRef.current?.focus());
+
+    const trap = (event) => {
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const items = [...dialogRef.current.querySelectorAll(FOCUSABLE)];
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const current = document.activeElement;
+      if (event.shiftKey && (current === first || current === dialogRef.current)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && current === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", trap);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", trap);
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -345,6 +380,8 @@ function Modal({ open, onClose, className, label, children }) {
         >
           <motion.div
             className={className}
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label={label}
